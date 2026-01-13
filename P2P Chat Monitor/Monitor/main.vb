@@ -1627,7 +1627,7 @@ Public Class main
 
             Dim payload =
             "{" &
-            $"""content"": ""<@{DISCORD_MENTION}> – Test Embed""," &
+            $"""content"": ""<@{txtMention.Text.Trim()}> – Test Embed""," &
             """embeds"": [{" &
             $"""title"": ""Test Webhook Embed""," &
             $"""description"": ""This is a test embed sent at {Date.Now}.""," &
@@ -1650,7 +1650,7 @@ Public Class main
 
         If Not String.IsNullOrWhiteSpace(questEmbed.Text.Trim()) AndAlso Not String.IsNullOrWhiteSpace(questID.Text.Trim()) Then
             Dim payload = DiscordHelpers.BuildQuestPayload(
-            questEmbed.Text.Trim(), DISCORD_MENTION, "Simulated quest text", screenshotRef,
+            questEmbed.Text.Trim(), txtMention.Text.Trim(), "Simulated quest text", screenshotRef,
             filename, GetFolderName(filePath), nowTs, 1)
             Dim err As String = Nothing
             If DiscordHelpers.IsJson(payload, err) Then
@@ -1663,7 +1663,7 @@ Public Class main
 
         If Not String.IsNullOrWhiteSpace(taskEmbed.Text.Trim()) AndAlso Not String.IsNullOrWhiteSpace(taskID.Text.Trim()) Then
             Dim payload = DiscordHelpers.BuildTaskPayload(
-            taskEmbed.Text.Trim(), DISCORD_MENTION, taskLine, activityLine, screenshotRef,
+            taskEmbed.Text.Trim(), txtMention.Text.Trim(), taskLine, activityLine, screenshotRef,
             filename, GetFolderName(filePath), nowTs, 1)
             Dim err As String = Nothing
             If DiscordHelpers.IsJson(payload, err) Then
@@ -1709,7 +1709,7 @@ Public Class main
 
                 If route.ShowChats Then
                     Dim payload = DiscordHelpers.BuildChatPayload(
-                    chatEmbed.Text, DISCORD_MENTION,
+                    chatEmbed.Text, txtMention.Text.Trim(),
                     "Simulated chat line", "Simulated response", screenshotRef,
                     acctFilename, account, nowTs, 1)
                     Dim target = ResolveWebhookFor("Chat", WEBHOOK_URL, account)
@@ -1728,7 +1728,7 @@ Public Class main
 
                 If route.ShowQuests Then
                     Dim payload = DiscordHelpers.BuildQuestPayload(
-                    questEmbed.Text, DISCORD_MENTION,
+                    questEmbed.Text, txtMention.Text.Trim(),
                     "Simulated quest text", screenshotRef,
                     acctFilename, account, nowTs, 1)
                     Dim target = ResolveWebhookFor("Quest", WEBHOOK_URL, account)
@@ -1747,7 +1747,7 @@ Public Class main
 
                 If route.ShowTasks Then
                     Dim payload = DiscordHelpers.BuildTaskPayload(
-                    taskEmbed.Text, DISCORD_MENTION,
+                    taskEmbed.Text, txtMention.Text.Trim(),
                     taskLine, activityLine, screenshotRef,
                     acctFilename, account, nowTs, 1)
                     Dim target = ResolveWebhookFor("Task", WEBHOOK_URL, account)
@@ -1766,7 +1766,7 @@ Public Class main
 
                 If route.ShowErrors Then
                     Dim payload = DiscordHelpers.BuildErrorPayload(
-                    errorEmbed.Text, DISCORD_MENTION,
+                    errorEmbed.Text, txtMention.Text.Trim(),
                     "Test Error", "Simulated trigger", "Simulated reason",
                     acctFilename, account, nowTs)
                     Dim target = ResolveWebhookFor("Error", WEBHOOK_URL, account)
@@ -1794,7 +1794,7 @@ Public Class main
 
                         Dim selfiePayload As String = DiscordHelpers.BuildSelfiePayload(
                                                                                         template:=tmplSelfie,
-                                                                                        mention:=DISCORD_MENTION,
+                                                                                        mention:=txtMention.Text.Trim(),
                                                                                         fileName:=acctFilename,
                                                                                         folder:=account,
                                                                                         accountName:=account,
