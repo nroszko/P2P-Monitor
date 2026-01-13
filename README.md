@@ -173,4 +173,7 @@ Here’s roughly what it looks like when running:
 ## License
 
 This project is under the **GNU General Public License v2.0 (GPL-2.0)**.  
-See the [LICENSE](LICENSE) file for the full text.  
+See the [LICENSE](LICENSE) file for the full text.
+
+---
+*Last updated: 2026-01-13*  
