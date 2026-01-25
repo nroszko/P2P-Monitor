@@ -434,6 +434,12 @@ Public Class LogHelper
 
                 Dim extra As String = ExtractExtraFromContext(lines, i)
 
+                ' Filter out specific known non-critical errors
+                If cleanedTrigger.IndexOf("Locking Birdhouses", StringComparison.OrdinalIgnoreCase) >= 0 AndAlso
+                   matchedReason.IndexOf("All birdhouses done", StringComparison.OrdinalIgnoreCase) >= 0 Then
+                    Continue For
+                End If
+
                 results.Add((cleanedTrigger, matchedReason, extra))
             End If
         Next

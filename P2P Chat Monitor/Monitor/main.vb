@@ -782,17 +782,51 @@ Public Class main
         selfieEmbed.Text = My.Settings.SelfieEmbedSet
         ' StartMetrics()
         Await FetchFailRules()
-        Await UpdateHelper.CheckForUpdatesAndPrompt(Me, AddressOf AppendLog,
-                                                    Function() monitorAutoUpdate IsNot Nothing AndAlso monitorAutoUpdate.Checked)
-        StartUpdateTimer()
+        ' Automatic update checking disabled for independent fork
+        'Await UpdateHelper.CheckForUpdatesAndPrompt(Me, AddressOf AppendLog,
+        '                                            Function() monitorAutoUpdate IsNot Nothing AndAlso monitorAutoUpdate.Checked)
+        'StartUpdateTimer()
+        
+        ' Auto-start monitoring on launch
+        StartMonitoring(Nothing, EventArgs.Empty)
     End Sub
     Protected Overrides Sub OnFormClosing(e As FormClosingEventArgs)
-        If minimizeToTray AndAlso e.CloseReason = CloseReason.UserClosing Then
-            e.Cancel = True
-            HideToTray()
-            AppendLog("Minimized to tray (right-click tray icon for options).")
-            Return
+        ' Hard exit on X button - no minimize to tray behavior
+        ' Ensure monitoring is stopped before exit
+        If monitoring Then
+            For Each watcher In watchers
+                Try
+                    watcher.EnableRaisingEvents = False
+                    watcher.Dispose()
+                Catch
+                    ' Ignore errors during cleanup
+                End Try
+            Next
+            watchers.Clear()
+
+            If logTimer IsNot Nothing Then
+                Try
+                    logTimer.Dispose()
+                    logTimer = Nothing
+                Catch
+                    ' Ignore errors during cleanup
+                End Try
+            End If
+
+            monitoring = False
         End If
+
+        ' Clean up tray icon
+        If tray IsNot Nothing Then
+            Try
+                tray.Visible = False
+                tray.Dispose()
+                tray = Nothing
+            Catch
+                ' Ignore errors during cleanup
+            End Try
+        End If
+
         ' StopMetrics()
         StopSelfieTimer()
         StopUpdateTimer()
@@ -2089,22 +2123,26 @@ Public Class main
     End Sub
 
     Private Async Sub btnCheckForUpdate_Click(sender As Object, e As EventArgs) Handles btnCheckUpdate.Click
-
-        If Threading.Interlocked.Exchange(updateCheckLock, 1) = 1 Then
-            AppendLog("⏳ Update check already running.")
-            Return
-        End If
-
-        Try
-            Await UpdateHelper.CheckForUpdatesAndPrompt(
-            Me,
-            AddressOf AppendLog,
-            Function() monitorAutoUpdate IsNot Nothing AndAlso monitorAutoUpdate.Checked
-        )
-        Catch ex As Exception
-            AppendLog("⚠ Manual update check failed: " & ex.Message)
-        Finally
-            Threading.Interlocked.Exchange(updateCheckLock, 0)
-        End Try
+        ' Update checking disabled for independent fork (V2.0.0+)
+        AppendLog("Update checking has been disabled for this independent fork.")
+        AppendLog("Current version: V2.0.0")
+        
+        ' Original update check code commented out:
+        'If Threading.Interlocked.Exchange(updateCheckLock, 1) = 1 Then
+        '    AppendLog("⏳ Update check already running.")
+        '    Return
+        'End If
+        '
+        'Try
+        '    Await UpdateHelper.CheckForUpdatesAndPrompt(
+        '    Me,
+        '    AddressOf AppendLog,
+        '    Function() monitorAutoUpdate IsNot Nothing AndAlso monitorAutoUpdate.Checked
+        ')
+        'Catch ex As Exception
+        '    AppendLog("⚠ Manual update check failed: " & ex.Message)
+        'Finally
+        '    Threading.Interlocked.Exchange(updateCheckLock, 0)
+        'End Try
     End Sub
 End Class

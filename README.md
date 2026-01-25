@@ -1,5 +1,5 @@
 # P2P-Monitor-V2
-
+# Forked off at version 1.4.4 from main. New version starts at 2.0.0
 This is a little Windows Forms tool I put together to keep an eye on DreamBot log files and send anything interesting over to Discord. It’s mainly for tracking chat, quests, and failure events in real time.  
 The app has a Material Design style interface, saves your settings, and can even grab screenshots of the bot client if you want.
 
